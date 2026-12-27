@@ -1,16 +1,33 @@
-# inventory_bulk_scanner
+# KCD Scanner
 
-A new Flutter project.
+Scanning app for bulk inventory entry
 
-## Getting Started
+KCD Scanner is a Flutter app built for fast, bulk inventory entry. It lets you scan product barcodes, capture product photos, track scanned and uploaded counts in real time, and upload captured images directly to Google Drive—helping streamline inventory management workflows.
 
-This project is a starting point for a Flutter application.
+# How to build
 
-A few resources to get you started if this is your first Flutter project:
+## Clone the Repository
+```bash
+git clone --recursive https://github.com/kcd-mart/kcd-scanner.git
+cd kcd-scanner
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Add the config
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Fill the config directory with the following files:
+1. kcd-scanner-config.yaml: application configuration
+1. kcd-scanner-gdrive-credentials.json: google drive credentials
+
+
+## Build
+
+```bash
+flutter clean
+flutter pub get
+flutter run
+```
+
+
+# License
+
+See [LICENSE](LICENSE) file for details.
