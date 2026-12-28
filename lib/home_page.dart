@@ -144,19 +144,12 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 8),
           InkWell(
             onTap: () async {
-              String path =
-                  await JWidgets().showCamera(square: true, lowres: true) ?? "";
+              String path = await JWidgets().showCamera(lowres: true) ?? "";
 
               if (!context.mounted) return;
               setState(() {
                 if (path.isNotEmpty) {
-                  // try {
-                  //   File(_imagePath).delete();
-                  // } catch (e) {
-                  //   // ignore
-                  // }
                   Utils().tryExecute(() => File(_imagePath).delete());
-
                   _imagePath = path;
                 }
               });
@@ -178,8 +171,8 @@ class _HomePageState extends State<HomePage> {
                       child: Image.file(
                         File(_imagePath),
                         fit: BoxFit.cover,
-                        cacheWidth: 250,
-                        cacheHeight: 250,
+                        width: double.infinity,
+                        height: double.infinity,
                       ),
                     ),
             ),
