@@ -15,7 +15,7 @@ cd kcd-scanner
 ## Add the config
 
 Fill the config directory with the following files:
-1. kcd-scanner-config.yaml: application configuration
+1. kcd-scanner-config.toml: application configuration
 1. kcd-scanner-gdrive-credentials.json: google drive credentials
 
 
