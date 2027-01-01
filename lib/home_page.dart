@@ -127,12 +127,26 @@ class _HomePageState extends State<HomePage> {
               Column(
                 children: [
                   IconButton(
-                    onPressed: () =>
+                    onPressed: () async {
+                      // save previous scan
+                      if (_barcodeController.text.isNotEmpty &&
+                          _imagePath.isNotEmpty) {
+                        await _onSave(context);
+                      }
+
+                      // clear the contents
+                      _barcodeController.clear();
+                      _imagePath = "";
+
+                      // show scanner
+                      if (context.mounted) {
                         JWidgets().showBarcodeScanner(context, (String value) {
                           setState(() {
                             _barcodeController.text = value;
                           });
-                        }),
+                        });
+                      }
+                    },
                     icon: Icon(CupertinoIcons.barcode_viewfinder),
                   ),
                 ],
