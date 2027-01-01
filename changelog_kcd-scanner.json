@@ -1,6 +1,8 @@
 {
     "2.0.1": {
-        "features": [],
+        "features": [
+            "add support for multiple image uploads and product count input"
+        ],
         "fixes": [
             "remove cropping of image"
         ]
